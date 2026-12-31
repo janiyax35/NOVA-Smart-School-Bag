@@ -1,5 +1,5 @@
 // ---- warning demo, same rules as the real device ----
-// Two short scenes: a child walks to a door, or waits by the road while a vehicle comes closer.
+// A child walks to an open door, stops at the non-stop warning and steps back.
 const ranges = [100, 150, 200];
 const warn = [
   {text: 'No warning, the way is clear'},
@@ -7,15 +7,11 @@ const warn = [
   {text: 'Fast warning', on: 90, off: 160, hz: 2300},
   {text: 'Non-stop warning: stop!', on: 1000, off: 0, hz: 2800}
 ];
-const scenes = {
-  door: {thing: 'door', speed: 58, move: 'child'},
-  road: {thing: 'vehicle', speed: 85, move: 'vehicle'}
-};
 const PX = 1.9, FLOOR = 446, FAR = 290;     // pixels per cm, line the feet walk on, start distance
-const DOOR_X = 838, WAIT_X = 270;           // where the door is, where the child waits
+const DOOR_X = 838, WALK = 58;              // where the door is, walking speed in cm per second
 const FAR_LEG = '#a8714b', SKIN = '#c98a5e';
 
-let scene = 'door', range = 100, dist = FAR, childX = DOOR_X - FAR * PX, thingX = DOOR_X;
+let range = 100, dist = FAR, childX = DOOR_X - FAR * PX;
 let steps = 0, phase = 'go', wait = 0, speed = 0, clock = 0, last = 0, frame = 0;
 let playing = false, wanted = !calm, seen = false;
 let level = -1, audio = null, gain = null, osc = null, soundOn = false, timer = 0;
@@ -58,7 +54,7 @@ function drawChild() {
   $('farArm').setAttribute('d', `M-22 -180L${f(ex)} ${f(ey)}L${f(-20 - swing)} -112`);
 
   // the cane slides up through the hand when something is close
-  const room = (thingX - childX) - 6, rest = scene === 'door' ? 134 + Math.sin(p * Math.PI * 2) * 9 : 74;
+  const room = (DOOR_X - childX) - 6, rest = 134 + Math.sin(p * Math.PI * 2) * 9;
   const tx = Math.min(rest, room), hx = Math.min(36, room - 10), hy = -106, l = Math.hypot(hx - tx, hy);
   const cx = tx + (hx - tx) / l * 176, cy = hy / l * 176, rx = tx + (hx - tx) / l * 34, ry = hy / l * 34;
   const line = `M${f(cx)} ${f(cy)}L${f(tx)} 0`;
@@ -72,8 +68,8 @@ function drawChild() {
 
 function drawWaves() {
   // sound goes out in blue and comes back in orange
-  const from = childX + 16, end = Math.min(thingX, from + range * PX * 1.1), len = end - from, y = FLOOR - 160;
-  const back = thingX <= from + range * PX;
+  const from = childX + 16, end = Math.min(DOOR_X, from + range * PX * 1.1), len = end - from, y = FLOOR - 160;
+  const back = DOOR_X <= from + range * PX;
   let s = '';
   for (let i = 0; i < 3 && len > 14; i++) {
     const t = (clock * .75 + i / 3) % 1, home = t > .5;
@@ -85,7 +81,7 @@ function drawWaves() {
 }
 
 function drawZones() {
-  const k = .6, a = FLOOR - 20, b = FLOOR + 22, w = range / 3 * PX, end = thingX - 3;
+  const k = .6, a = FLOOR - 20, b = FLOOR + 22, w = range / 3 * PX, end = DOOR_X - 3;
   $('zones').innerHTML = ['#ff6b57', '#ffa62b', '#ffe07a'].map((c, i) => {
     const x0 = Math.min(end, childX + i * w), x1 = Math.min(end, childX + (i + 1) * w);
     return x1 - x0 < 1 ? '' : `<path fill="${c}" d="M${f(x0 + (a - FLOOR) * k)} ${a}H${f(x1 + (a - FLOOR) * k)}L${f(x1 + (b - FLOOR) * k)} ${b}H${f(x0 + (b - FLOOR) * k)}z"/>`;
@@ -99,11 +95,6 @@ function draw() {
   $('gap').setAttribute('aria-valuetext', (cm / 100).toFixed(2) + ' metres');
   [...$('ranges').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === range));
   $('kid').setAttribute('transform', `translate(${f(childX)} ${FLOOR})`);
-  if (scene === 'road') {
-    $('tuk').setAttribute('transform', `translate(${f(thingX)} ${FLOOR + (phase === 'go' ? Math.sin(clock * 22) * .7 : 0)})`);
-    const turn = -(FAR * PX + WAIT_X - thingX) / 40 * 180 / Math.PI;
-    document.querySelectorAll('.spin-wheel').forEach(w => w.setAttribute('transform', `rotate(${f(turn)})`));
-  }
   drawChild(); drawWaves(); drawZones();
   if (l !== level) {
     level = l;
@@ -114,30 +105,26 @@ function draw() {
 }
 
 // ---- movement ----
-function place() {
-  if (scenes[scene].move === 'child') { thingX = DOOR_X; childX = DOOR_X - dist * PX; }
-  else { childX = WAIT_X; thingX = WAIT_X + dist * PX; }
-}
+const place = () => { childX = DOOR_X - dist * PX; };
 function restart() { dist = FAR; phase = 'go'; wait = 0; speed = 0; steps = 0; $('actors').style.opacity = 1; place(); }
 
 function tick(now) {
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; clock += dt;
-  const s = scenes[scene], child = s.move === 'child', stop = range * .28;
+  const stop = range * .28;
   if (phase === 'go') {
-    const l = levelAt(dist), goal = s.speed * [1, .65, .45, .25][l], old = dist;
+    const l = levelAt(dist), goal = WALK * [1, .65, .45, .25][l], old = dist;
     speed += (goal - speed) * Math.min(1, dt * 5);
     dist = Math.max(stop, dist - speed * dt);
-    if (child) steps += (old - dist) * PX;
+    steps += (old - dist) * PX;
     place();
     if (dist <= stop) { phase = 'stop'; wait = 1.5; }
-    if (!child) { const v = speed; speed = 0; draw(); speed = v; frame = requestAnimationFrame(tick); return; }
   } else if (phase === 'stop') {
     speed += (0 - speed) * Math.min(1, dt * 12);
     if ((wait -= dt) <= 0) { phase = 'back'; wait = 45; speed = 0; }
   } else if (phase === 'back') {
     // the child takes a step back, away from the danger
     speed += (34 - speed) * Math.min(1, dt * 5);
-    const m = Math.min(wait, speed * dt); wait -= m; dist += m; childX -= m * PX; steps -= m * PX;
+    const m = Math.min(wait, speed * dt); wait -= m; dist += m; steps -= m * PX; place();
     if (wait <= 0) { phase = 'rest'; wait = 1.6; }
   } else {
     speed += (0 - speed) * Math.min(1, dt * 12);
@@ -164,22 +151,9 @@ $('gap').oninput = () => {
   wanted = false; run();
   const old = dist;
   dist = +$('gap').value; phase = 'go'; $('actors').style.opacity = 1; clock += .05;
-  if (scenes[scene].move === 'child') { steps += (old - dist) * PX; speed = 25; } else speed = 0;
+  steps += (old - dist) * PX; speed = 25;
   place(); draw();
 };
-$('pick').onclick = e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  scene = b.dataset.s;
-  [...$('pick').children].forEach(x => x.setAttribute('aria-pressed', x === b));
-  $('scene').setAttribute('class', scene);
-  $('gapName').textContent = `Distance to the ${scenes[scene].thing}`;
-  if (!calm) wanted = true;
-  restart();
-  if (!wanted) { dist = 80; place(); }
-  draw(); run();
-};
-
 // ---- vibration and sound ----
 function output(on) {
   $('unit').classList.toggle('buzz', on);

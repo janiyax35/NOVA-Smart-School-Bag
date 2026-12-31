@@ -77,22 +77,16 @@
 
     <div class="demo">
       <div class="road">
-        <div class="pick" id="pick" role="group" aria-label="Choose a scene">
-          <button type="button" data-s="door" aria-pressed="true">Walking to a door</button>
-          <button type="button" data-s="road" aria-pressed="false">Vehicle coming closer</button>
-        </div>
-        <svg id="scene" class="door" viewBox="0 0 1000 480" aria-hidden="true">
+        <svg id="scene" viewBox="0 0 1000 480" aria-hidden="true">
           <defs>
             <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ec5ff"/><stop offset="1" stop-color="#e4f3ff"/></linearGradient>
             <linearGradient id="wallC" x2="0" y2="1"><stop stop-color="#dbe6fb"/><stop offset="1" stop-color="#c3d3f4"/></linearGradient>
             <linearGradient id="floorC" x2="0" y2="1"><stop stop-color="#93a7d4"/><stop offset="1" stop-color="#b9c8ea"/></linearGradient>
             <linearGradient id="wood" x2="1" y2=".2"><stop stop-color="#7a4220"/><stop offset="1" stop-color="#a5622f"/></linearGradient>
-            <linearGradient id="tar" x2="0" y2="1"><stop stop-color="#5b6377"/><stop offset="1" stop-color="#737c93"/></linearGradient>
-            <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#23b27a"/><stop offset="1" stop-color="#0f7d53"/></linearGradient>
             <linearGradient id="bagC" x2="1"><stop stop-color="#0b1f52"/><stop offset="1" stop-color="#1b3d96"/></linearGradient>
           </defs>
 
-          <g class="in-door">
+          <g>
             <rect width="1000" height="392" fill="url(#wallC)"/>
             <rect y="286" width="1000" height="106" fill="#a9bfec"/><rect y="280" width="1000" height="7" fill="#fff" opacity=".7"/>
             <g transform="translate(70 76)"><rect x="-9" y="-9" width="178" height="168" rx="4" fill="#fff"/><rect width="160" height="150" fill="url(#sky)"/><path d="M0 150v-34q34 -26 70 -8q40 -28 90 0v42z" fill="#6fb56a"/><path d="M30 44q4 -16 20 -12q10 -14 24 0q16 -2 16 12z" fill="#fff" opacity=".9"/><path d="M80 0v150M0 75h160" stroke="#fff" stroke-width="7"/><rect x="-14" y="158" width="188" height="12" rx="3" fill="#dfe6f7"/></g><g transform="translate(330 76)"><rect x="-9" y="-9" width="178" height="168" rx="4" fill="#fff"/><rect width="160" height="150" fill="url(#sky)"/><path d="M0 150v-34q34 -26 70 -8q40 -28 90 0v42z" fill="#6fb56a"/><path d="M30 44q4 -16 20 -12q10 -14 24 0q16 -2 16 12z" fill="#fff" opacity=".9"/><path d="M80 0v150M0 75h160" stroke="#fff" stroke-width="7"/><rect x="-14" y="158" width="188" height="12" rx="3" fill="#dfe6f7"/></g>
@@ -107,25 +101,9 @@
             <path d="M812 392v-60h140v60z" fill="#8fa2d2" opacity=".5"/>
           </g>
 
-          <g class="in-road">
-            <rect width="1000" height="392" fill="url(#sky)"/>
-            <circle cx="612" cy="66" r="32" fill="#ffd84d"/>
-            <path d="M420 90q8 -30 38 -22q20 -28 48 -2q34 -4 34 24z M700 60q6 -22 28 -16q16 -20 36 -2q24 -2 24 18z" fill="#fff" opacity=".9"/>
-            <path d="M0 300q120 -70 260 -30q140 -70 300 -10q160 -60 440 0v140H0z" fill="#9fd08f"/>
-            <g transform="translate(380 330) scale(1.15)"><path d="M-7 0L-4 -90H4L7 0z" fill="#7a5233"/><circle cx="0" cy="-125" r="52" fill="#3f9152"/><circle cx="-38" cy="-100" r="34" fill="#3f9152"/><circle cx="38" cy="-98" r="36" fill="#3f9152"/><circle cx="-14" cy="-140" r="24" fill="#fff" opacity=".12"/></g><g transform="translate(640 326) scale(1)"><path d="M-7 0L-4 -90H4L7 0z" fill="#7a5233"/><circle cx="0" cy="-125" r="52" fill="#4ba35e"/><circle cx="-38" cy="-100" r="34" fill="#4ba35e"/><circle cx="38" cy="-98" r="36" fill="#4ba35e"/><circle cx="-14" cy="-140" r="24" fill="#fff" opacity=".12"/></g><g transform="translate(930 332) scale(1.25)"><path d="M-7 0L-4 -90H4L7 0z" fill="#7a5233"/><circle cx="0" cy="-125" r="52" fill="#3f9152"/><circle cx="-38" cy="-100" r="34" fill="#3f9152"/><circle cx="38" cy="-98" r="36" fill="#3f9152"/><circle cx="-14" cy="-140" r="24" fill="#fff" opacity=".12"/></g>
-            <rect y="276" width="1000" height="116" fill="#f3e3c3"/><rect y="264" width="1000" height="14" rx="3" fill="#0b1f52"/>
-            <path d="M120 278v114M300 278v114M480 278v114M660 278v114M840 278v114" stroke="#dcc79d" stroke-width="12"/>
-            <rect y="380" width="1000" height="12" fill="#c9b283"/>
-            <g transform="translate(84 176)"><rect x="26" y="66" width="8" height="160" fill="#54607f"/><rect width="60" height="66" rx="8" fill="#1446c8"/><path d="M30 12l14 12v26h-28v-26z" fill="#fff"/></g>
-            <rect y="392" width="1000" height="88" fill="url(#tar)"/>
-            <path d="M0 392H306L359 480H0z" fill="#d5dae6"/><path d="M306 392l53 88h12l-53 -88z" fill="#ffc90a"/>
-            <path d="M0 420H323M0 450H341M60 392l53 88M150 392l53 88M240 392l53 88" stroke="#b3bbcd" stroke-width="2" fill="none"/>
-            <path d="M400 470h90M560 470h90M720 470h90M880 470h90" stroke="#fff" stroke-width="6" opacity=".75"/>
-          </g>
-
           <g id="actors">
             <g id="zones" opacity=".9"></g>
-            <g class="in-door">
+            <g>
               <path d="M806 392l54 90h30l-54 -90z" fill="#0b1f52" opacity=".18"/>
               <path d="M806 392V22L860 112V482z" fill="url(#wood)" stroke="#5f3216" stroke-width="2"/>
               <path d="M860 112l9 -3V479l-9 3z" fill="#5f3216"/>
@@ -133,26 +111,6 @@
               <path d="M817 214l32 53v158l-32 -53z" fill="none" stroke="#5f3216" stroke-width="3" opacity=".7"/>
               <path d="M850 288l-12 -4" stroke="#ffc90a" stroke-width="8" stroke-linecap="round"/>
             </g>
-            <g class="in-road"><g id="tuk">
-              <ellipse cx="240" cy="4" rx="240" ry="13" fill="#0b1534" opacity=".28"/>
-              <circle cx="352" cy="-46" r="34" fill="#0d0f16"/>
-              <path d="M20 -66Q30 -100 62 -100Q96 -100 104 -60z" fill="#14161f"/>
-              <path d="M128 -300L92 -176H276V-300z" fill="#cfe8ff" opacity=".55"/>
-              <path d="M262 -200h26v104h-150v-22h124z" fill="#2b3247"/>
-              <g><path d="M184 -120q-6 -70 20 -84q28 -4 36 18l8 66z" fill="#f4f6fb"/><circle cx="204" cy="-232" r="22" fill="#a8683f"/><path d="M184 -238q0 -20 22 -20q20 0 20 22q-6 12 -10 -2q-14 4 -32 0z" fill="#14100e"/><path d="M208 -192L168 -164L124 -178" stroke="#a8683f" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M188 -222q6 4 11 1" stroke="#5e341b" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-              <path d="M112 -196L128 -170" stroke="#14161f" stroke-width="7" stroke-linecap="round"/>
-              <path d="M12 -78Q4 -132 44 -156Q74 -174 100 -178L120 -96H282V-196H470Q484 -150 478 -92Q474 -62 448 -58H128Q112 -58 104 -78Q96 -98 62 -98Q28 -98 22 -70z" fill="url(#paint)"/>
-              <path d="M284 -150H478L480 -134H284z" fill="#ffc90a"/><path d="M122 -84H452" stroke="#0a5c3c" stroke-width="5"/>
-              <path d="M100 -178L136 -304" stroke="#0a5c3c" stroke-width="9" stroke-linecap="round"/>
-              <path d="M282 -300V-190" stroke="#0a5c3c" stroke-width="8"/>
-              <path d="M118 -296Q126 -324 166 -326H420Q470 -324 474 -270L478 -190H286V-292z" fill="#1c2130"/><path d="M130 -302Q140 -316 170 -317H414Q440 -316 450 -300z" fill="#fff" opacity=".12"/>
-              <path d="M318 -276h104q18 2 20 22l3 34h-127z" fill="#8fb8dc"/><path d="M334 -276h30l-24 56h-22v-20z" fill="#fff" opacity=".35"/>
-              <circle cx="34" cy="-134" r="15" fill="#fff6c9" stroke="#dfe6f7" stroke-width="5"/>
-              <path d="M22 -140L-70 -158V-86L22 -126z" fill="#fff2a8" opacity=".28"/>
-              <path d="M58 -98L74 -166" stroke="#0a5c3c" stroke-width="7"/>
-              <g transform="translate(62 -42)"><circle r="42" fill="#14161f"/><circle r="25" fill="#c5ccda"/><g class="spin-wheel"><path d="M0 -23V23M-23 0H23M-16 -16L16 16M16 -16L-16 16" stroke="#6b7489" stroke-width="5"/></g><circle r="8" fill="#14161f"/></g><g transform="translate(394 -42)"><circle r="42" fill="#14161f"/><circle r="25" fill="#c5ccda"/><g class="spin-wheel"><path d="M0 -23V23M-23 0H23M-16 -16L16 16M16 -16L-16 16" stroke="#6b7489" stroke-width="5"/></g><circle r="8" fill="#14161f"/></g>
-              <path d="M348 -64Q356 -98 394 -98Q432 -98 440 -64" fill="none" stroke="#0a5c3c" stroke-width="8"/>
-            </g></g>
             <g id="waves" fill="none" stroke-width="5" stroke-linecap="round"></g>
             <g id="kid">
               <ellipse cx="-14" cy="3" rx="54" ry="8" fill="#0b1534" opacity=".25"/>
@@ -188,7 +146,7 @@
       <div class="panel">
         <p class="read"><strong id="dist">2.90 m</strong> <span id="state">No warning, the way is clear</span></p>
         <div>
-          <label for="gap" id="gapName">Distance to the door</label>
+          <label for="gap">Distance to the door</label>
           <input type="range" id="gap" min="20" max="290" value="290" step="1">
           <button class="btn line" type="button" id="play">Pause</button>
         </div>
@@ -201,7 +159,7 @@
         </div>
       </div>
     </div>
-    <p class="note">One button on the front changes the distance and chooses sound, vibration or both. The sensor sees up to 2 metres, so it helps with slow and parked vehicles, not with fast traffic.</p>
+    <p class="note">One button on the front changes the distance and chooses sound, vibration or both. The sensor sees up to 2 metres, so it is not made to warn about road traffic.</p>
   </div>
 </section>
 
