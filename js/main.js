@@ -13,47 +13,116 @@ $('nav').onclick = e => {
 $('braille').innerHTML = [[1, 3, 4, 5], [1, 3, 5], [1, 2, 3, 6], [1]]
   .map(c => '<i>' + [1, 4, 2, 5, 3, 6].map(d => `<b class="${c.includes(d) ? 'on' : ''}"></b>`).join('') + '</i>').join('');
 
-// ---- bag viewer ----
-// For the 360 video: put the frames in images/360/ as 000.webp, 001.webp ... and set FRAMES to how many there are
-const FRAMES = 0;
-const photos = ['front', 'side', 'strap', 'other'];
-const shots = FRAMES
-  ? Array.from({length: FRAMES}, (_, i) => `images/360/${String(i).padStart(3, '0')}.webp`)
-  : photos.map(n => `images/${n}.webp`);
+// ---- 360 bag viewer ----
+// 96 pictures of the bag, one full turn. 0 = front, 24 = left side, 48 = straps, 72 = right side
+const FRAMES = 96;
 const names = ['Front', 'Left side', 'Straps and sensor', 'Right side'];
-const stage = $('stage');
-let at = 0;
+const stage = $('stage'), ctx = $('bag').getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pics = [];
+let at = 0, shown = -1, moving = 0, drag = null, touched = false;
 
-stage.innerHTML = shots.map((s, i) => `<img src="${s}" alt="${i ? '' : 'NOVA school bag in navy blue and yellow, with a star logo and raised Braille on the front'}" draggable="false">`).join('');
-if (FRAMES) stage.classList.add('film');
-stage.setAttribute('aria-valuemax', shots.length);
-$('views').innerHTML = names.map(n => `<button type="button">${n}</button>`).join('');
+const wrap = n => ((n % FRAMES) + FRAMES) % FRAMES;
 
-function show(i) {
-  at = ((i % shots.length) + shots.length) % shots.length;
-  [...stage.children].forEach((im, k) => im.classList.toggle('on', k === at));
-  const q = Math.round(at / shots.length * 4) % 4;
-  [...$('views').children].forEach((b, k) => b.setAttribute('aria-pressed', k === q));
-  stage.setAttribute('aria-valuenow', at + 1);
-  stage.setAttribute('aria-valuetext', names[q]);
+function load(i) {
+  if (pics[i]) return pics[i].wait;
+  const im = new Image();
+  pics[i] = im;
+  im.src = `images/360/${String(i).padStart(3, '0')}.webp`;
+  im.wait = im.decode().then(() => { im.ok = true; draw360(); }).catch(() => {});
+  return im.wait;
 }
-[...$('views').children].forEach((b, k) => b.onclick = () => show(Math.round(k * shots.length / 4)));
 
-let drag = null;
-stage.onpointerdown = e => { drag = {x: e.clientX, at}; stage.setPointerCapture(e.pointerId); };
+function draw360() {
+  const want = wrap(Math.round(at));
+  // use the closest picture that has already loaded
+  let i = -1;
+  for (let d = 0; d <= FRAMES / 2 && i < 0; d++) {
+    if (pics[wrap(want + d)]?.ok) i = wrap(want + d);
+    else if (pics[wrap(want - d)]?.ok) i = wrap(want - d);
+  }
+  if (i >= 0 && i !== shown) {
+    shown = i;
+    ctx.clearRect(0, 0, 640, 800);
+    ctx.drawImage(pics[i], 0, 0);
+    stage.classList.add('ready');
+  }
+  const q = Math.round(want / FRAMES * 4) % 4;
+  if (stage.dataset.q !== String(q)) {
+    stage.dataset.q = q;
+    [...$('views').children].forEach((b, k) => b.setAttribute('aria-pressed', k === q));
+    stage.setAttribute('aria-valuetext', names[q]);
+  }
+  stage.setAttribute('aria-valuenow', want + 1);
+}
+
+function turnTo(target, ms) {
+  cancelAnimationFrame(moving);
+  const from = at, t0 = performance.now();
+  if (calm) { at = wrap(target); draw360(); return; }
+  const step = t => {
+    const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+    at = from + (target - from) * e;
+    draw360();
+    if (p < 1) moving = requestAnimationFrame(step); else at = wrap(at);
+  };
+  moving = requestAnimationFrame(step);
+}
+
+function coast(speed) {
+  cancelAnimationFrame(moving);
+  if (calm) return;
+  let last = performance.now();
+  const step = t => {
+    const dt = Math.min(40, t - last); last = t;
+    at += speed * dt; speed *= Math.exp(-dt / 260);
+    draw360();
+    if (Math.abs(speed) > .003) moving = requestAnimationFrame(step);
+  };
+  moving = requestAnimationFrame(step);
+}
+
+$('views').innerHTML = names.map(n => `<button type="button">${n}</button>`).join('');
+[...$('views').children].forEach((b, k) => b.onclick = () => {
+  touched = true;
+  // go the short way round
+  let d = wrap(k * FRAMES / 4 - at);
+  if (d > FRAMES / 2) d -= FRAMES;
+  turnTo(at + d, 300 + Math.abs(d) * 18);
+});
+
+stage.onpointerdown = e => {
+  touched = true;
+  cancelAnimationFrame(moving);
+  drag = {x: e.clientX, at, px: e.clientX, pt: e.timeStamp, v: 0};
+  stage.setPointerCapture(e.pointerId);
+};
 stage.onpointermove = e => {
   if (!drag) return;
-  // one full turn is about 1.3 x the width of the picture
-  const step = stage.clientWidth * 1.3 / shots.length;
-  const n = drag.at + Math.round((e.clientX - drag.x) / step);
-  if (n !== at) show(n);
+  const k = FRAMES / (stage.clientWidth * 1.3), dt = e.timeStamp - drag.pt;
+  at = drag.at + (e.clientX - drag.x) * k;
+  if (dt > 0) { drag.v = drag.v * .6 + (e.clientX - drag.px) * k / dt * .4; drag.px = e.clientX; drag.pt = e.timeStamp; }
+  draw360();
 };
-stage.onpointerup = stage.onpointercancel = () => { drag = null; };
+stage.onpointerup = e => { if (drag) { const v = e.timeStamp - drag.pt < 80 ? drag.v : 0; drag = null; coast(v); } };
+stage.onpointercancel = () => { drag = null; };
 stage.onkeydown = e => {
-  const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key];
-  if (d) { e.preventDefault(); show(at + d * Math.max(1, Math.round(shots.length / 24))); }
+  const d = {ArrowRight: 4, ArrowUp: 4, ArrowLeft: -4, ArrowDown: -4}[e.key];
+  if (d) { e.preventDefault(); touched = true; cancelAnimationFrame(moving); at = wrap(Math.round(at) + d); draw360(); }
 };
-show(0);
+
+// front first, then every 8th picture, then the ones between
+(async () => {
+  draw360();
+  await load(0);
+  for (const gap of [8, 4, 2, 1]) {
+    const group = [];
+    for (let i = 0; i < FRAMES; i += gap) group.push(load(i));
+    await Promise.all(group);
+  }
+  // one slow turn to show that it moves
+  if (!touched && !calm && scrollY < 300) turnTo(FRAMES, 5000);
+})();
 
 // ---- warning demo, same rules as the real device ----
 const ranges = [100, 130, 150, 200];

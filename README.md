@@ -9,6 +9,6 @@ Plain HTML, CSS and JavaScript. Open `index.html` to see it, there is nothing to
 - `js/main.js` – bag viewer, distance demo, contact form
 - `images/` – photos and logo
 
-**Adding the 360 view:** put the video frames in `images/360/` as `000.webp`, `001.webp`, `002.webp` and so on, then set `FRAMES` in `js/main.js` to the number of frames.
+**360 view:** `images/360/` has 96 pictures of the bag, one full turn. `000` is the front, `024` the left side, `048` the straps and `072` the right side.
 
 Website by [Janith Deshan](https://janith.dev)
