@@ -1,14 +1,3 @@
-const $ = id => document.getElementById(id);
-
-// phone menu
-$('menu').onclick = () => {
-  const open = $('nav').classList.toggle('open');
-  $('menu').setAttribute('aria-expanded', open);
-};
-$('nav').onclick = e => {
-  if (e.target.closest('a')) { $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded', false); }
-};
-
 // N O V A in braille (dot numbers 1-6)
 $('braille').innerHTML = [[1, 3, 4, 5], [1, 3, 5], [1, 2, 3, 6], [1]]
   .map(c => '<i>' + [1, 4, 2, 5, 3, 6].map(d => `<b class="${c.includes(d) ? 'on' : ''}"></b>`).join('') + '</i>').join('');
