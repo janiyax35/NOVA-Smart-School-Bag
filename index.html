@@ -76,40 +76,132 @@
     </ol>
 
     <div class="demo">
-      <div class="road" id="road">
-        <svg viewBox="0 -140 620 370" aria-hidden="true">
-          <path class="win" d="M150 -100h110v100h-110z M330 -100h110v100h-110z"/>
-          <path class="bar" d="M205 -100v100 M150 -50h110 M385 -100v100 M330 -50h110"/>
-          <rect x="0" y="184" width="620" height="12" class="skirt"/>
-          <rect x="0" y="196" width="620" height="34" class="floor"/>
-          <g id="zones"></g>
-          <g id="waves"></g>
-          <g id="kid">
-            <ellipse cx="80" cy="198" rx="40" ry="6" class="shade"/>
-            <path class="leg" d="M74 146 L66 194 M86 146 L96 194"/>
-            <path class="cane" d="M104 112 L138 194"/>
-            <path class="bagp" d="M42 78 q-12 34 2 66 h22 v-72 z"/>
-            <path class="body" d="M62 74 q18 -8 34 2 l6 74 h-44 z"/>
-            <path class="arm" d="M86 88 L105 114"/>
-            <circle class="head" cx="82" cy="50" r="19"/>
-            <path class="hair" d="M62 52 q-2 -26 22 -25 q18 1 19 18 q-14 -8 -26 -5 q-3 6 -5 14 z"/>
-            <rect class="unit" x="84" y="82" width="12" height="17" rx="3"/>
+      <div class="road">
+        <div class="pick" id="pick" role="group" aria-label="Choose a scene">
+          <button type="button" data-s="door" aria-pressed="true">Walking to a door</button>
+          <button type="button" data-s="road" aria-pressed="false">Vehicle coming closer</button>
+        </div>
+        <svg id="scene" class="door" viewBox="0 0 1000 480" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ec5ff"/><stop offset="1" stop-color="#e4f3ff"/></linearGradient>
+            <linearGradient id="wallC" x2="0" y2="1"><stop stop-color="#dbe6fb"/><stop offset="1" stop-color="#c3d3f4"/></linearGradient>
+            <linearGradient id="floorC" x2="0" y2="1"><stop stop-color="#93a7d4"/><stop offset="1" stop-color="#b9c8ea"/></linearGradient>
+            <linearGradient id="wood" x2="1" y2=".2"><stop stop-color="#7a4220"/><stop offset="1" stop-color="#a5622f"/></linearGradient>
+            <linearGradient id="tar" x2="0" y2="1"><stop stop-color="#5b6377"/><stop offset="1" stop-color="#737c93"/></linearGradient>
+            <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#23b27a"/><stop offset="1" stop-color="#0f7d53"/></linearGradient>
+            <linearGradient id="bagC" x2="1"><stop stop-color="#0b1f52"/><stop offset="1" stop-color="#1b3d96"/></linearGradient>
+          </defs>
+
+          <g class="in-door">
+            <rect width="1000" height="392" fill="url(#wallC)"/>
+            <rect y="286" width="1000" height="106" fill="#a9bfec"/><rect y="280" width="1000" height="7" fill="#fff" opacity=".7"/>
+            <g transform="translate(70 76)"><rect x="-9" y="-9" width="178" height="168" rx="4" fill="#fff"/><rect width="160" height="150" fill="url(#sky)"/><path d="M0 150v-34q34 -26 70 -8q40 -28 90 0v42z" fill="#6fb56a"/><path d="M30 44q4 -16 20 -12q10 -14 24 0q16 -2 16 12z" fill="#fff" opacity=".9"/><path d="M80 0v150M0 75h160" stroke="#fff" stroke-width="7"/><rect x="-14" y="158" width="188" height="12" rx="3" fill="#dfe6f7"/></g><g transform="translate(330 76)"><rect x="-9" y="-9" width="178" height="168" rx="4" fill="#fff"/><rect width="160" height="150" fill="url(#sky)"/><path d="M0 150v-34q34 -26 70 -8q40 -28 90 0v42z" fill="#6fb56a"/><path d="M30 44q4 -16 20 -12q10 -14 24 0q16 -2 16 12z" fill="#fff" opacity=".9"/><path d="M80 0v150M0 75h160" stroke="#fff" stroke-width="7"/><rect x="-14" y="158" width="188" height="12" rx="3" fill="#dfe6f7"/></g>
+            <g transform="translate(570 92)"><rect width="150" height="112" rx="4" fill="#8a5a33"/><rect x="7" y="7" width="136" height="98" fill="#d9b382"/><rect x="18" y="18" width="42" height="34" fill="#fff"/><rect x="70" y="16" width="34" height="42" fill="#ffe07a"/><rect x="112" y="22" width="24" height="26" fill="#9fd0ff"/><rect x="24" y="62" width="50" height="32" fill="#ffb3a6"/><rect x="84" y="66" width="46" height="28" fill="#fff"/></g>
+            <rect y="392" width="1000" height="88" fill="url(#floorC)"/>
+            <path d="M0 392H1000" stroke="#7288bd" stroke-width="10"/>
+            <path d="M96 400h150l48 80h-150z M356 400h150l48 80h-150z" fill="#fff" opacity=".28"/>
+            <path d="M0 430H1000 M20 392l53 88 M190 392l53 88 M360 392l53 88 M530 392l53 88 M700 392l53 88 M870 392l53 88" stroke="#7f95c9" stroke-width="1.5" fill="none" opacity=".6"/>
+            <rect x="800" y="14" width="164" height="378" fill="#fff"/>
+            <rect x="812" y="26" width="140" height="366" fill="#3a4a78"/>
+            <rect x="838" y="104" width="114" height="78" fill="#1d5b46" stroke="#8a5a33" stroke-width="6"/><path d="M856 132h50M856 150h34" stroke="#fff" stroke-width="3" opacity=".7"/>
+            <path d="M812 392v-60h140v60z" fill="#8fa2d2" opacity=".5"/>
           </g>
-          <g id="wall"><rect class="door" x="0" y="46" width="46" height="150" rx="3"/><rect class="pane" x="8" y="58" width="30" height="50" rx="2"/><circle class="knob" cx="9" cy="126" r="4"/></g>
+
+          <g class="in-road">
+            <rect width="1000" height="392" fill="url(#sky)"/>
+            <circle cx="612" cy="66" r="32" fill="#ffd84d"/>
+            <path d="M420 90q8 -30 38 -22q20 -28 48 -2q34 -4 34 24z M700 60q6 -22 28 -16q16 -20 36 -2q24 -2 24 18z" fill="#fff" opacity=".9"/>
+            <path d="M0 300q120 -70 260 -30q140 -70 300 -10q160 -60 440 0v140H0z" fill="#9fd08f"/>
+            <g transform="translate(380 330) scale(1.15)"><path d="M-7 0L-4 -90H4L7 0z" fill="#7a5233"/><circle cx="0" cy="-125" r="52" fill="#3f9152"/><circle cx="-38" cy="-100" r="34" fill="#3f9152"/><circle cx="38" cy="-98" r="36" fill="#3f9152"/><circle cx="-14" cy="-140" r="24" fill="#fff" opacity=".12"/></g><g transform="translate(640 326) scale(1)"><path d="M-7 0L-4 -90H4L7 0z" fill="#7a5233"/><circle cx="0" cy="-125" r="52" fill="#4ba35e"/><circle cx="-38" cy="-100" r="34" fill="#4ba35e"/><circle cx="38" cy="-98" r="36" fill="#4ba35e"/><circle cx="-14" cy="-140" r="24" fill="#fff" opacity=".12"/></g><g transform="translate(930 332) scale(1.25)"><path d="M-7 0L-4 -90H4L7 0z" fill="#7a5233"/><circle cx="0" cy="-125" r="52" fill="#3f9152"/><circle cx="-38" cy="-100" r="34" fill="#3f9152"/><circle cx="38" cy="-98" r="36" fill="#3f9152"/><circle cx="-14" cy="-140" r="24" fill="#fff" opacity=".12"/></g>
+            <rect y="276" width="1000" height="116" fill="#f3e3c3"/><rect y="264" width="1000" height="14" rx="3" fill="#0b1f52"/>
+            <path d="M120 278v114M300 278v114M480 278v114M660 278v114M840 278v114" stroke="#dcc79d" stroke-width="12"/>
+            <rect y="380" width="1000" height="12" fill="#c9b283"/>
+            <g transform="translate(84 176)"><rect x="26" y="66" width="8" height="160" fill="#54607f"/><rect width="60" height="66" rx="8" fill="#1446c8"/><path d="M30 12l14 12v26h-28v-26z" fill="#fff"/></g>
+            <rect y="392" width="1000" height="88" fill="url(#tar)"/>
+            <path d="M0 392H306L359 480H0z" fill="#d5dae6"/><path d="M306 392l53 88h12l-53 -88z" fill="#ffc90a"/>
+            <path d="M0 420H323M0 450H341M60 392l53 88M150 392l53 88M240 392l53 88" stroke="#b3bbcd" stroke-width="2" fill="none"/>
+            <path d="M400 470h90M560 470h90M720 470h90M880 470h90" stroke="#fff" stroke-width="6" opacity=".75"/>
+          </g>
+
+          <g id="actors">
+            <g id="zones" opacity=".9"></g>
+            <g class="in-door">
+              <path d="M806 392l54 90h30l-54 -90z" fill="#0b1f52" opacity=".18"/>
+              <path d="M806 392V22L860 112V482z" fill="url(#wood)" stroke="#5f3216" stroke-width="2"/>
+              <path d="M860 112l9 -3V479l-9 3z" fill="#5f3216"/>
+              <path d="M817 74l32 53v92l-32 -53z" fill="#cfe8ff" stroke="#5f3216" stroke-width="3"/><path d="M822 92l16 27v30l-16 -27z" fill="#fff" opacity=".6"/>
+              <path d="M817 214l32 53v158l-32 -53z" fill="none" stroke="#5f3216" stroke-width="3" opacity=".7"/>
+              <path d="M850 288l-12 -4" stroke="#ffc90a" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <g class="in-road"><g id="tuk">
+              <ellipse cx="240" cy="4" rx="240" ry="13" fill="#0b1534" opacity=".28"/>
+              <circle cx="352" cy="-46" r="34" fill="#0d0f16"/>
+              <path d="M20 -66Q30 -100 62 -100Q96 -100 104 -60z" fill="#14161f"/>
+              <path d="M128 -300L92 -176H276V-300z" fill="#cfe8ff" opacity=".55"/>
+              <path d="M262 -200h26v104h-150v-22h124z" fill="#2b3247"/>
+              <g><path d="M184 -120q-6 -70 20 -84q28 -4 36 18l8 66z" fill="#f4f6fb"/><circle cx="204" cy="-232" r="22" fill="#a8683f"/><path d="M184 -238q0 -20 22 -20q20 0 20 22q-6 12 -10 -2q-14 4 -32 0z" fill="#14100e"/><path d="M208 -192L168 -164L124 -178" stroke="#a8683f" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M188 -222q6 4 11 1" stroke="#5e341b" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+              <path d="M112 -196L128 -170" stroke="#14161f" stroke-width="7" stroke-linecap="round"/>
+              <path d="M12 -78Q4 -132 44 -156Q74 -174 100 -178L120 -96H282V-196H470Q484 -150 478 -92Q474 -62 448 -58H128Q112 -58 104 -78Q96 -98 62 -98Q28 -98 22 -70z" fill="url(#paint)"/>
+              <path d="M284 -150H478L480 -134H284z" fill="#ffc90a"/><path d="M122 -84H452" stroke="#0a5c3c" stroke-width="5"/>
+              <path d="M100 -178L136 -304" stroke="#0a5c3c" stroke-width="9" stroke-linecap="round"/>
+              <path d="M282 -300V-190" stroke="#0a5c3c" stroke-width="8"/>
+              <path d="M118 -296Q126 -324 166 -326H420Q470 -324 474 -270L478 -190H286V-292z" fill="#1c2130"/><path d="M130 -302Q140 -316 170 -317H414Q440 -316 450 -300z" fill="#fff" opacity=".12"/>
+              <path d="M318 -276h104q18 2 20 22l3 34h-127z" fill="#8fb8dc"/><path d="M334 -276h30l-24 56h-22v-20z" fill="#fff" opacity=".35"/>
+              <circle cx="34" cy="-134" r="15" fill="#fff6c9" stroke="#dfe6f7" stroke-width="5"/>
+              <path d="M22 -140L-70 -158V-86L22 -126z" fill="#fff2a8" opacity=".28"/>
+              <path d="M58 -98L74 -166" stroke="#0a5c3c" stroke-width="7"/>
+              <g transform="translate(62 -42)"><circle r="42" fill="#14161f"/><circle r="25" fill="#c5ccda"/><g class="spin-wheel"><path d="M0 -23V23M-23 0H23M-16 -16L16 16M16 -16L-16 16" stroke="#6b7489" stroke-width="5"/></g><circle r="8" fill="#14161f"/></g><g transform="translate(394 -42)"><circle r="42" fill="#14161f"/><circle r="25" fill="#c5ccda"/><g class="spin-wheel"><path d="M0 -23V23M-23 0H23M-16 -16L16 16M16 -16L-16 16" stroke="#6b7489" stroke-width="5"/></g><circle r="8" fill="#14161f"/></g>
+              <path d="M348 -64Q356 -98 394 -98Q432 -98 440 -64" fill="none" stroke="#0a5c3c" stroke-width="8"/>
+            </g></g>
+            <g id="waves" fill="none" stroke-width="5" stroke-linecap="round"></g>
+            <g id="kid">
+              <ellipse cx="-14" cy="3" rx="54" ry="8" fill="#0b1534" opacity=".25"/>
+              <g transform="translate(0 0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="farArm" stroke="#a8714b" stroke-width="12"/></g>
+              <g id="legs" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="top">
+                <path d="M-86 -118Q-92 -196 -62 -206Q-40 -210 -34 -190V-96Q-34 -88 -44 -88H-70Q-84 -90 -86 -118z" fill="url(#bagC)"/>
+                <path d="M-88 -150q-4 -22 4 -36l8 2v72l-9 -2z" fill="#ffc90a"/>
+                <path d="M-60 -204q-10 30 -8 62" stroke="#c9cede" stroke-width="4" fill="none"/>
+                <rect x="-66" y="-146" width="30" height="12" fill="#e6e9f0"/><path d="M-66 -134h30v40h-24q-6 -14 -6 -40z" fill="#1446c8"/>
+                <path d="M-38 -186Q-28 -200 -8 -196Q8 -190 9 -160L10 -108H-38z" fill="#fff"/><path d="M-38 -186Q-34 -150 -38 -108h12q4 -40 0 -84z" fill="#d5deef"/>
+                <rect x="-39" y="-114" width="50" height="10" fill="#14161f"/>
+                <path d="M-3 -194l9 6l3 32l-6 6l-6 -8z" fill="#1446c8"/>
+                <path d="M-22 -196Q-2 -186 2 -160Q0 -128 -34 -116" stroke="#12307e" stroke-width="11" fill="none"/>
+                <path d="M-20 -204v14h14v-14z" fill="#b37a50"/>
+                <path d="M-36 -226Q-38 -254 -12 -255Q14 -254 13 -232L20 -222Q20 -219 14 -218Q14 -204 4 -200Q-10 -196 -22 -202Q-34 -210 -36 -226z" fill="#c98a5e"/>
+                <path d="M-40 -222Q-46 -264 -12 -266Q14 -266 15 -243Q2 -238 -8 -244Q-10 -234 -17 -232L-19 -222L-26 -212Q-36 -208 -40 -222z" fill="#20150f"/>
+                <ellipse cx="-19" cy="-224" rx="5" ry="7" fill="#b37a50"/>
+                <path d="M1 -229q5 4 10 1" stroke="#20150f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 -240q5 -3 9 0" stroke="#20150f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <path d="M4 -210q5 3 9 -1" stroke="#7d4526" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              </g>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="cane" stroke="#0b1f52" stroke-width="8" opacity=".35"/><path id="caneTop" stroke="#fff" stroke-width="5"/><path id="caneTip" stroke="#e2382b" stroke-width="5"/><path id="nearArm" stroke="#c98a5e" stroke-width="13"/><path id="sleeve" stroke="#fff" stroke-width="19"/></g>
+              <g id="front">
+                <path d="M4 -186q10 18 7 50" stroke="#12307e" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <g id="unit"><rect x="2" y="-177" width="19" height="32" rx="4" fill="#14161f"/><circle cx="16" cy="-169" r="3" fill="#dfe6f7"/><circle cx="16" cy="-159" r="3" fill="#dfe6f7"/></g>
+                <g id="beep"><path d="M-5 -168l-9 -5M-5 -154l-10 2M20 -184l6 -8" stroke="#f07a00" stroke-width="4" stroke-linecap="round"/><g transform="translate(34 -296)"><path d="M-34 -18h70q8 0 8 8v20q0 8 -8 8h-50l-14 14l2 -14h-8q-8 0 -8 -8v-20q0 -8 8 -8z" fill="#ffc90a" stroke="#0b1f52" stroke-width="3"/><text y="7" text-anchor="middle">beep!</text></g></g>
+              </g>
+            </g>
+          </g>
         </svg>
+        <ul class="key" id="key"><li><b style="background:#ffe07a"></b>Slow warning</li><li><b style="background:#ffa62b"></b>Fast warning</li><li><b style="background:#ff6b57"></b>Non-stop warning</li></ul>
       </div>
       <div class="panel">
-        <p class="read"><strong id="dist">0.80 m</strong> <span id="state" aria-live="polite">Slow warning</span></p>
-        <label for="gap">Move the door closer or further away</label>
-        <input type="range" id="gap" min="20" max="240" value="80" step="5">
-        <fieldset>
-          <legend>Warn from</legend>
-          <div class="ranges" id="ranges"></div>
-        </fieldset>
-        <button class="btn" id="sound" aria-pressed="false">Turn the sound on</button>
+        <p class="read"><strong id="dist">2.90 m</strong> <span id="state">No warning, the way is clear</span></p>
+        <div>
+          <label for="gap" id="gapName">Distance to the door</label>
+          <input type="range" id="gap" min="20" max="290" value="290" step="1">
+          <button class="btn line" type="button" id="play">Pause</button>
+        </div>
+        <div>
+          <fieldset>
+            <legend>Warn from</legend>
+            <div class="ranges" id="ranges"></div>
+          </fieldset>
+          <button class="btn" id="sound" aria-pressed="false">Turn the sound on</button>
+        </div>
       </div>
     </div>
-    <p class="note">One button on the front changes the distance and chooses sound, vibration or both.</p>
+    <p class="note">One button on the front changes the distance and chooses sound, vibration or both. The sensor sees up to 2 metres, so it helps with slow and parked vehicles, not with fast traffic.</p>
   </div>
 </section>
 
@@ -201,7 +293,7 @@
     <div>
       <details open><summary>What is the NOVA Smart School Bag?</summary><p>NOVA is an innovative smart school bag designed to support blind and visually impaired schoolchildren through obstacle detection and vibration alert technology.</p></details>
       <details><summary>How does the product work?</summary><p>The bag uses an ultrasonic sensor to detect obstacles in front of the user. When it detects one, it gives a vibration alert, a sound or both, to help the child become aware of the obstacle.</p></details>
-      <details><summary>What is the obstacle detection range?</summary><p>The normal detection range is approximately 1 metre. Holding the front control button increases it to approximately 1.30, 1.5 or 2 metres.</p></details>
+      <details><summary>What is the obstacle detection range?</summary><p>The normal detection range is approximately 1 metre. Holding the front control button increases it to approximately 1.5 or 2 metres.</p></details>
       <details><summary>Does the bag provide vibration alerts?</summary><p>Yes. The child can choose vibration only, sound only, or both, with a short press of the button.</p></details>
       <details><summary>Does NOVA replace a white cane?</summary><p>No. NOVA is an extra aid to use together with a white cane. It looks straight ahead, so it may not detect steps, holes, very thin objects or things at the side.</p></details>
       <details><summary>Who is the product designed for?</summary><p>The product is designed primarily for blind and visually impaired schoolchildren who need additional support during their everyday journeys.</p></details>
@@ -249,5 +341,6 @@
 
 <script src="js/bag3d.js"></script>
 <script src="js/main.js"></script>
+<script src="js/demo.js"></script>
 </body>
 </html>

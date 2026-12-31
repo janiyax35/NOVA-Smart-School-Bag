@@ -6,7 +6,8 @@ Plain HTML, CSS and JavaScript. Open `index.html` to see it, there is nothing to
 
 - `index.html` – all the text
 - `css/style.css` – colours and layout
-- `js/main.js` – bag viewer, distance demo, contact form
+- `js/main.js` – menu, bag viewer controls, contact form
+- `js/demo.js` – the animated warning demo
 - `images/` – photos and logo
 
 **3D view:** `js/bag3d.js` draws the bag with WebGL. `images/3d/bag.bin` is the shape and the other files in that folder are its colours. `front.webp` is a still picture that shows while the 3D view loads.

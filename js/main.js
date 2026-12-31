@@ -115,68 +115,6 @@ loadBag3D(canvas).then(draw => {
   $('hint').hidden = true;
 });
 
-// ---- warning demo, same rules as the real device ----
-const ranges = [100, 130, 150, 200];
-const warn = [
-  {text: 'No warning, the way is clear'},
-  {text: 'Slow warning', on: 120, off: 700, hz: 1800},
-  {text: 'Fast warning', on: 90, off: 160, hz: 2300},
-  {text: 'Non-stop warning: stop!', on: 1000, off: 0, hz: 2800}
-];
-let range = 100, level = 0, audio = null, gain = null, osc = null, soundOn = false, timer = 0;
-const X0 = 108, PX = 1.92;   // sensor position and pixels per cm
-
-$('ranges').innerHTML = ranges.map(r => `<button type="button" data-r="${r}">${r === 130 ? '1.30' : r / 100} m</button>`).join('');
-$('ranges').onclick = e => { const b = e.target.closest('button'); if (b) { range = +b.dataset.r; draw(); } };
-$('gap').oninput = draw;
-
-function draw() {
-  const cm = +$('gap').value;
-  $('dist').textContent = (cm / 100).toFixed(2) + ' m';
-  $('gap').setAttribute('aria-valuetext', (cm / 100).toFixed(2) + ' metres');
-  $('wall').setAttribute('transform', `translate(${X0 + cm * PX} 0)`);
-  [...$('ranges').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === range));
-  const w = range / 3 * PX;
-  $('zones').innerHTML = [['#ff6b57', 'Non-stop'], ['#ffa62b', 'Fast'], ['#ffe07a', 'Slow']]
-    .map(([c, t], i) => `<rect class="zone" x="${X0 + i * w}" y="196" width="${w}" height="34" fill="${c}"/><text class="zt" x="${X0 + (i + .5) * w}" y="218">${t}</text>`).join('');
-  const l = cm >= range ? 0 : cm < range / 3 ? 3 : cm < range * 2 / 3 ? 2 : 1;
-  const n = Math.min(4, Math.max(1, Math.round(cm / 45)));
-  $('waves').innerHTML = l ? Array.from({length: n}, (_, i) => { const x = X0 + (i + .6) * cm * PX / (n + .4); return `<path class="wave" opacity="${.9 - i * .17}" d="M${x} 74 q10 17 0 34"/>`; }).join('') : '';
-  if (l !== level || !timer) { level = l; $('state').textContent = warn[l].text; pulse(true); }
-}
-
-function output(on) {
-  $('kid').classList.toggle('buzz', on);
-  if (gain) {
-    if (on) osc.frequency.value = warn[level].hz;
-    gain.gain.setTargetAtTime(on && soundOn ? .05 : 0, audio.currentTime, .004);
-  }
-}
-function pulse(on) {
-  clearTimeout(timer);
-  const w = warn[level];
-  if (!level) { output(false); timer = -1; return; }
-  output(on);
-  timer = w.off ? setTimeout(pulse, on ? w.on : w.off, !on) : -1;
-}
-
-$('sound').onclick = () => {
-  if (!audio) {
-    audio = new (window.AudioContext || window.webkitAudioContext)();
-    osc = audio.createOscillator(); gain = audio.createGain();
-    osc.type = 'square'; gain.gain.value = 0;
-    osc.connect(gain).connect(audio.destination); osc.start();
-  }
-  audio.resume();
-  soundOn = !soundOn;
-  $('sound').textContent = soundOn ? 'Turn the sound off' : 'Turn the sound on';
-  $('sound').setAttribute('aria-pressed', soundOn);
-  pulse(true);
-};
-// stay quiet when the demo is off the screen
-new IntersectionObserver(([e]) => { if (!e.isIntersecting && soundOn) $('sound').click(); }).observe(document.querySelector('.demo'));
-draw();
-
 // ---- contact form opens the visitor's own email app ----
 $('form').onsubmit = e => {
   e.preventDefault();

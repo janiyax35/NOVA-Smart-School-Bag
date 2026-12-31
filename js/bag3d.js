@@ -76,7 +76,7 @@ async function loadBag3D(canvas) {
       o = vec4(0, 0, 0, .42*(1. - smoothstep(-.10, .20, s))*step(0., turn.w)*smoothstep(-1., -.86, low));
     }`);
 
-  const head = new Uint32Array(bin, 0, 11), looks = [[atlas, 1, .05], [fabric, 32, .05], [web, 32, .04], [zip, 32, .22], [atlas, 1, .5]];
+  const head = new Uint32Array(bin, 0, 11), looks = [[atlas, 1, .05], [fabric, 32, .05], [web, 32, .04], [zip, 32, .08], [atlas, 1, .5]];
   const groups = [];
   let at = 44;
   for (let g = 0; g < head[0]; g++) {

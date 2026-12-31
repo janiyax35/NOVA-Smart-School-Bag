@@ -68,20 +68,27 @@ nav a:hover{color:var(--yellow)}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:32px}
 .steps h3{margin-bottom:8px}
 .steps li{border-top:6px solid var(--yellow);padding-top:16px}
-.demo{display:grid;grid-template-columns:1.6fr 1fr;margin-top:48px;border-radius:24px;overflow:hidden;background:var(--navy);color:var(--white)}
-.road{background:#cfe0ff;display:flex;align-items:flex-end}
-.road svg{width:100%}
-.win{fill:#f4f8ff}.bar{stroke:#9db4e6;stroke-width:5}.skirt{fill:#a9bfec}.floor{fill:#8fa6d8}.shade{fill:#0b1f5233}
-.leg{stroke:var(--navy);stroke-width:13;stroke-linecap:round;fill:none}
-.cane{stroke:#fff;stroke-width:5;stroke-linecap:round}
-.bagp{fill:var(--blue)}.body{fill:#fff}.arm{stroke:#c98a5e;stroke-width:10;stroke-linecap:round}
-.head{fill:#c98a5e}.hair{fill:#20150f}.unit{fill:#111}
-.door{fill:#8a4b22}.pane{fill:#ffe9a8}.knob{fill:var(--yellow)}
-.wave{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round}
-.zt{font:600 14px var(--head);fill:var(--navy);text-anchor:middle}
-.panel{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px}
-.panel .btn{background:var(--yellow);border-color:var(--yellow);color:var(--navy);margin-top:6px}
-.panel .btn:hover{background:var(--sun);border-color:var(--sun)}
+.demo{margin-top:48px;border-radius:24px;overflow:hidden;background:var(--navy);color:var(--white)}
+.road{position:relative;background:#cfe0ff}
+.road svg{display:block;width:100%}
+#scene.door .in-road,#scene.road .in-door{display:none}
+#actors{transition:opacity .4s}
+#beep{opacity:0;transition:opacity .22s}
+#beep.on{opacity:1;transition:none}
+#beep text{font:600 20px var(--head);fill:var(--navy)}
+.pick{position:absolute;z-index:1;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.pick button{font:600 16px var(--head);min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--navy);color:var(--white)}
+.key{list-style:none;margin:0;padding:12px 20px;display:flex;flex-wrap:wrap;gap:4px 24px;background:var(--deep);font-size:16px}
+.key li{display:flex;align-items:center;gap:8px}
+.key b{width:18px;height:18px;border-radius:5px}
+.key .now{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.panel{padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:20px clamp(24px,4vw,56px)}
+.panel .btn.line{background:none;color:var(--white);border-color:#8ea6e8;padding:9px 20px}
+.panel .btn.line:hover{background:var(--white);color:var(--navy)}
+.panel .btn:not(.line){margin-top:16px}
+.panel .btn:not(.line){background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.panel .btn:not(.line):hover{background:var(--sun);border-color:var(--sun)}
 .read{display:flex;flex-direction:column}
 .read strong{font:600 52px/1 var(--head);color:var(--yellow);font-variant-numeric:tabular-nums}
 .read span{font-size:21px;margin-top:6px}
@@ -151,7 +158,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:stretch;padding:8px 20px 20px}
   nav.open{display:flex}
   .btn.small{margin:8px 0 0;text-align:center}
-  .hero .wrap,.hope .wrap,.demo,.benefits .wrap,.two,.faq .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap,.hope .wrap,.panel,.benefits .wrap,.two,.faq .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
   .steps,.three,.prices ul{grid-template-columns:minmax(0,1fr)}
   .values ul{grid-template-columns:1fr 1fr}
   .stage{width:min(100%,400px)}
@@ -160,7 +167,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 @media(max-width:620px){
   .features dl,.values ul{grid-template-columns:minmax(0,1fr)}
   .prices li{padding:20px}
-  .zt{display:none}
+  .pick{position:static;padding:14px;background:var(--navy)}
+  .pick button{border-color:#8ea6e8;background:none;color:var(--white);flex:1}
+  .pick button[aria-pressed=true]{background:var(--white);color:var(--navy)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
