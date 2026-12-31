@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA Smart School Bag | Giving Wings to Every Dream</title>
+<meta name="description" content="NOVA is a smart school bag for blind and visually impaired schoolchildren. It detects obstacles ahead and warns with vibration and sound.">
+<meta name="theme-color" content="#0b1f52">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NOVA Smart School Bag">
+<meta property="og:description" content="Giving Wings to Every Dream. A smart school bag for blind and visually impaired schoolchildren.">
+<meta property="og:url" content="https://novaproducts.janith.dev/">
+<meta property="og:image" content="https://novaproducts.janith.dev/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://novaproducts.janith.dev/">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <a class="brand" href="#main" aria-label="NOVA home"><img src="images/logo.webp" alt="" width="542" height="687"><span>NOVA</span></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#about">About us</a>
+    <a href="#prices">Prices</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn small" href="#contact">Contact us</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="say">
+      <h1>Giving Wings to Every Dream</h1>
+      <p class="lead">NOVA is a smart school bag for blind and visually impaired schoolchildren. It finds obstacles ahead and warns the child with vibration and sound.</p>
+      <p class="go"><a class="btn" href="#contact">Request a demonstration</a> <a class="btn line" href="#how">See how it works</a></p>
+      <div class="braille" id="braille" role="img" aria-label="NOVA written in Braille"></div>
+    </div>
+    <div class="spin">
+      <div class="stage" id="stage" tabindex="0" role="slider" aria-label="Turn the bag. Use the left and right arrow keys." aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Front"></div>
+      <p class="hint" id="hint">Drag the bag to turn it</p>
+      <div class="views" id="views"></div>
+    </div>
+  </div>
+</section>
+
+<section class="hope">
+  <div class="wrap">
+    <h2>More Than a Backpack. NOVA Is a Symbol of Hope.</h2>
+    <div>
+      <p>NOVA is more than a school backpack; it is a symbol of hope, confidence and endless possibilities for blind and visually impaired schoolchildren.</p>
+      <p>We believe that every child deserves more than protection and support. Every child deserves the opportunity to explore, learn, grow and believe in their own potential.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How NOVA warns a child</h2>
+    <ol class="steps">
+      <li><h3>It looks ahead</h3><p>An ultrasonic sensor on the shoulder strap sends out sound that people cannot hear.</p></li>
+      <li><h3>It measures the distance</h3><p>The sound bounces back from a wall, a door or a person. The time it takes shows how far away it is.</p></li>
+      <li><h3>It warns the child</h3><p>The strap vibrates and beeps. The closer the obstacle, the faster the warning.</p></li>
+    </ol>
+
+    <div class="demo">
+      <div class="road" id="road">
+        <svg viewBox="0 -140 620 370" aria-hidden="true">
+          <path class="win" d="M150 -100h110v100h-110z M330 -100h110v100h-110z"/>
+          <path class="bar" d="M205 -100v100 M150 -50h110 M385 -100v100 M330 -50h110"/>
+          <rect x="0" y="184" width="620" height="12" class="skirt"/>
+          <rect x="0" y="196" width="620" height="34" class="floor"/>
+          <g id="zones"></g>
+          <g id="waves"></g>
+          <g id="kid">
+            <ellipse cx="80" cy="198" rx="40" ry="6" class="shade"/>
+            <path class="leg" d="M74 146 L66 194 M86 146 L96 194"/>
+            <path class="cane" d="M104 112 L138 194"/>
+            <path class="bagp" d="M42 78 q-12 34 2 66 h22 v-72 z"/>
+            <path class="body" d="M62 74 q18 -8 34 2 l6 74 h-44 z"/>
+            <path class="arm" d="M86 88 L105 114"/>
+            <circle class="head" cx="82" cy="50" r="19"/>
+            <path class="hair" d="M62 52 q-2 -26 22 -25 q18 1 19 18 q-14 -8 -26 -5 q-3 6 -5 14 z"/>
+            <rect class="unit" x="84" y="82" width="12" height="17" rx="3"/>
+          </g>
+          <g id="wall"><rect class="door" x="0" y="46" width="46" height="150" rx="3"/><rect class="pane" x="8" y="58" width="30" height="50" rx="2"/><circle class="knob" cx="9" cy="126" r="4"/></g>
+        </svg>
+      </div>
+      <div class="panel">
+        <p class="read"><strong id="dist">0.80 m</strong> <span id="state" aria-live="polite">Slow warning</span></p>
+        <label for="gap">Move the door closer or further away</label>
+        <input type="range" id="gap" min="20" max="240" value="80" step="5">
+        <fieldset>
+          <legend>Warn from</legend>
+          <div class="ranges" id="ranges"></div>
+        </fieldset>
+        <button class="btn" id="sound" aria-pressed="false">Turn the sound on</button>
+      </div>
+    </div>
+    <p class="note">One button on the front changes the distance and chooses sound, vibration or both.</p>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="wrap">
+    <div class="pic"><img src="images/device.webp" alt="The NOVA device in its strap pocket: two round sensor eyes, a small light, a speaker and a green button" width="720" height="722" loading="lazy"></div>
+    <div>
+      <h2>What matters most</h2>
+      <h3>Smart obstacle detection</h3>
+      <p>An ultrasonic sensor helps identify obstacles in front of the user, supporting awareness of the surrounding environment.</p>
+      <h3>Vibration-based alerts</h3>
+      <p>The bag communicates through vibration, so the child receives information without depending on visual signals.</p>
+      <h3>Safety, independence and confidence</h3>
+      <p>NOVA supports blind schoolchildren in their everyday journeys through practical technology.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2>The NOVA Inclusive School Backpack</h2>
+    <dl>
+      <div><dt>Braille compartment labels</dt><dd>Help identify different compartments.</dd></div>
+      <div><dt>Tactile symbols</dt><dd>Support touch-based identification.</dd></div>
+      <div><dt>Easy-grip zippers</dt><dd>Make opening and closing easier.</dd></div>
+      <div><dt>Obstacle detection sensor</dt><dd>Gives extra awareness of the surroundings through alerts.</dd></div>
+      <div><dt>Vibration and sound alerts</dt><dd>Tell the child when something is ahead.</dd></div>
+      <div><dt>Ergonomic design</dt><dd>Improves carrying comfort.</dd></div>
+      <div><dt>Reflective strips</dt><dd>Improve visibility in low-light conditions.</dd></div>
+      <div class="proto"><dt>About these pictures</dt><dd>This bag is a prototype made for exhibition. The final product will differ in design and features.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Who we are</h2>
+        <p>NOVA is an inclusive product initiative dedicated to empowering visually impaired schoolchildren through thoughtful innovation and accessible design.</p>
+        <p>Ordinary school backpacks may not fully address the everyday needs of children with visual impairments. Finding compartments, identifying belongings and managing school essentials independently can sometimes become challenging.</p>
+        <p>Our goal is not simply to provide a school bag. It is to create opportunities for children to experience greater independence and participate more confidently in their educational journeys.</p>
+      </div>
+      <div>
+        <h2>Why NOVA was created</h2>
+        <p>Every great idea begins with a reason to make a difference. We saw an opportunity to rethink the traditional school backpack.</p>
+        <p class="ask">What if a school bag could do more than carry books?</p>
+        <p class="ask">What if it could help children identify their belongings, notice their surroundings and feel more confident?</p>
+        <p>NOVA was created with one belief: a child's ability should never determine the size of their dreams.</p>
+      </div>
+    </div>
+    <div class="three">
+      <div><h3>Our vision</h3><p>To create an inclusive world where every child, regardless of visual ability, has equal opportunities to learn, explore, grow and achieve their fullest potential without limitations.</p></div>
+      <div><h3>Our mission</h3><p>To empower visually impaired children by developing innovative, affordable and accessible products that enhance everyday safety, encourage independence and build confidence, while promoting inclusive education and equal opportunities.</p></div>
+      <div><h3>Our promise</h3><p>We see possibilities beyond limitations. Every product we create is a step towards a safer, more independent and inclusive world for children.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <h2>Our core values</h2>
+    <ul>
+      <li><strong>Compassion</strong> Understanding children's needs and putting their wellbeing first.</li>
+      <li><strong>Inclusivity</strong> Creating equal opportunities for every child, regardless of ability.</li>
+      <li><strong>Innovation</strong> Using creative ideas and technology to improve everyday experiences.</li>
+      <li><strong>Safety</strong> Prioritizing children's safety and supporting confident journeys.</li>
+      <li><strong>Empowerment</strong> Encouraging independence, confidence and self-belief.</li>
+      <li><strong>Accessibility</strong> Making practical and affordable solutions available to children who need them.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <h2>Prices</h2>
+    <ul>
+      <li><span>Standard institutional price</span><strong>Rs. 11,450</strong></li>
+      <li><span>Bulk school orders</span><strong>Rs. 9,990</strong></li>
+      <li><span>NGO and CSR-sponsored programmes</span><strong>Rs. 6,490</strong></li>
+    </ul>
+    <p>Please <a href="#contact">contact our team</a> for availability, orders and partnerships.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Questions people ask</h2>
+    <div>
+      <details open><summary>What is the NOVA Smart School Bag?</summary><p>NOVA is an innovative smart school bag designed to support blind and visually impaired schoolchildren through obstacle detection and vibration alert technology.</p></details>
+      <details><summary>How does the product work?</summary><p>The bag uses an ultrasonic sensor to detect obstacles in front of the user. When it detects one, it gives a vibration alert, a sound or both, to help the child become aware of the obstacle.</p></details>
+      <details><summary>What is the obstacle detection range?</summary><p>The normal detection range is approximately 1 metre. Holding the front control button increases it to approximately 1.30, 1.5 or 2 metres.</p></details>
+      <details><summary>Does the bag provide vibration alerts?</summary><p>Yes. The child can choose vibration only, sound only, or both, with a short press of the button.</p></details>
+      <details><summary>Does NOVA replace a white cane?</summary><p>No. NOVA is an extra aid to use together with a white cane. It looks straight ahead, so it may not detect steps, holes, very thin objects or things at the side.</p></details>
+      <details><summary>Who is the product designed for?</summary><p>The product is designed primarily for blind and visually impaired schoolchildren who need additional support during their everyday journeys.</p></details>
+      <details><summary>How is the device powered and charged?</summary><p>It has a rechargeable battery. Charge it with a phone charger and a micro-USB cable. Low beeps tell the child when the battery needs charging.</p></details>
+      <details><summary>Can schools and organisations request a demonstration?</summary><p>Yes. Schools, educational institutions and organisations interested in the product can contact our team to discuss demonstrations and partnership opportunities.</p></details>
+      <details><summary>Is the product available for purchase?</summary><p>Please contact our team for information about product availability, pricing and purchasing opportunities.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Talk to the NOVA team</h2>
+      <p>For demonstrations, orders, sponsorship and partnerships.</p>
+      <address>
+        <p><span>Email</span><a href="mailto:novaschoolbagpack2@gmail.com">novaschoolbagpack2@gmail.com</a></p>
+        <p><span>Phone</span><a href="tel:+94768251332">076 825 1332</a></p>
+        <p><span>Location</span>Rathnapura, Sri Lanka</p>
+      </address>
+    </div>
+    <form id="form">
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" required>
+      <label for="org">School or organisation (optional)</label>
+      <input id="org" autocomplete="organization">
+      <label for="about-what">I am interested in</label>
+      <select id="about-what"><option>A demonstration</option><option>Buying NOVA</option><option>Sponsorship or partnership</option><option>Something else</option></select>
+      <label for="msg">Message</label>
+      <textarea id="msg" rows="4" required></textarea>
+      <button class="btn" type="submit">Open this in my email app</button>
+      <p class="after" id="after" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>NOVA Products</strong><br>Every child deserves hope, independence and the freedom to dream without limits.</p>
+    <p>© 2027 NOVA Products<br>Website by <a href="https://janith.dev">Janith Deshan</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
