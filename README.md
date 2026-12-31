@@ -9,6 +9,6 @@ Plain HTML, CSS and JavaScript. Open `index.html` to see it, there is nothing to
 - `js/main.js` – bag viewer, distance demo, contact form
 - `images/` – photos and logo
 
-**360 view:** `images/360/` has 96 pictures of the bag, one full turn. `000` is the front, `024` the left side, `048` the straps and `072` the right side.
+**3D view:** `js/bag3d.js` draws the bag with WebGL. `images/3d/bag.bin` is the shape and the other files in that folder are its colours. `front.webp` is a still picture that shows while the 3D view loads.
 
 Website by [Janith Deshan](https://janith.dev)

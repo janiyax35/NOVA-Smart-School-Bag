@@ -13,116 +13,107 @@ $('nav').onclick = e => {
 $('braille').innerHTML = [[1, 3, 4, 5], [1, 3, 5], [1, 2, 3, 6], [1]]
   .map(c => '<i>' + [1, 4, 2, 5, 3, 6].map(d => `<b class="${c.includes(d) ? 'on' : ''}"></b>`).join('') + '</i>').join('');
 
-// ---- 360 bag viewer ----
-// 96 pictures of the bag, one full turn. 0 = front, 24 = left side, 48 = straps, 72 = right side
-const FRAMES = 96;
-const names = ['Front', 'Left side', 'Straps and sensor', 'Right side'];
-const stage = $('stage'), ctx = $('bag').getContext('2d');
+// ---- 3D bag viewer ----
+const sides = [['Front', 0], ['Left side', 75], ['Straps and sensor', 180], ['Right side', 285]];
+const stage = $('stage'), canvas = $('bag');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pics = [];
-let at = 0, shown = -1, moving = 0, drag = null, touched = false;
+const TILT = 8;
+let yaw = 0, tilt = TILT, moving = 0, drag = null, touched = false, paint = null;
 
-const wrap = n => ((n % FRAMES) + FRAMES) % FRAMES;
+const wrap = n => ((n % 360) + 360) % 360;
+const gap = (a, b) => { const d = wrap(a - b); return d > 180 ? d - 360 : d; };
 
-function load(i) {
-  if (pics[i]) return pics[i].wait;
-  const im = new Image();
-  pics[i] = im;
-  im.src = `images/360/${String(i).padStart(3, '0')}.webp`;
-  im.wait = im.decode().then(() => { im.ok = true; draw360(); }).catch(() => {});
-  return im.wait;
-}
-
-function draw360() {
-  const want = wrap(Math.round(at));
-  // use the closest picture that has already loaded
-  let i = -1;
-  for (let d = 0; d <= FRAMES / 2 && i < 0; d++) {
-    if (pics[wrap(want + d)]?.ok) i = wrap(want + d);
-    else if (pics[wrap(want - d)]?.ok) i = wrap(want - d);
-  }
-  if (i >= 0 && i !== shown) {
-    shown = i;
-    ctx.clearRect(0, 0, 640, 800);
-    ctx.drawImage(pics[i], 0, 0);
-    stage.classList.add('ready');
-  }
-  const q = Math.round(want / FRAMES * 4) % 4;
+function show() {
+  if (paint) paint(yaw, tilt);
+  let q = 0;
+  sides.forEach((s, k) => { if (Math.abs(gap(s[1], yaw)) < Math.abs(gap(sides[q][1], yaw))) q = k; });
   if (stage.dataset.q !== String(q)) {
     stage.dataset.q = q;
     [...$('views').children].forEach((b, k) => b.setAttribute('aria-pressed', k === q));
-    stage.setAttribute('aria-valuetext', names[q]);
+    stage.setAttribute('aria-valuetext', sides[q][0]);
   }
-  stage.setAttribute('aria-valuenow', want + 1);
+  stage.setAttribute('aria-valuenow', Math.round(wrap(yaw)) % 360);
 }
 
-function turnTo(target, ms) {
+function turnTo(y, t, ms) {
   cancelAnimationFrame(moving);
-  const from = at, t0 = performance.now();
-  if (calm) { at = wrap(target); draw360(); return; }
-  const step = t => {
-    const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
-    at = from + (target - from) * e;
-    draw360();
-    if (p < 1) moving = requestAnimationFrame(step); else at = wrap(at);
+  const y0 = yaw, t0 = tilt, start = performance.now();
+  const step = now => {
+    const p = calm ? 1 : Math.min(1, Math.max(0, now - start) / ms), e = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+    yaw = y0 + (y - y0) * e;
+    tilt = t0 + (t - t0) * e;
+    show();
+    if (p < 1) moving = requestAnimationFrame(step); else yaw = wrap(yaw);
   };
   moving = requestAnimationFrame(step);
 }
 
+// keep turning a little after letting go
 function coast(speed) {
   cancelAnimationFrame(moving);
   if (calm) return;
   let last = performance.now();
-  const step = t => {
-    const dt = Math.min(40, t - last); last = t;
-    at += speed * dt; speed *= Math.exp(-dt / 260);
-    draw360();
-    if (Math.abs(speed) > .003) moving = requestAnimationFrame(step);
+  const step = now => {
+    const dt = Math.min(40, Math.max(0, now - last)); last = now;
+    yaw += speed * dt; speed *= Math.exp(-dt / 300);
+    show();
+    if (Math.abs(speed) > .008) moving = requestAnimationFrame(step);
   };
   moving = requestAnimationFrame(step);
 }
 
-$('views').innerHTML = names.map(n => `<button type="button">${n}</button>`).join('');
+const setTilt = t => { tilt = Math.max(-15, Math.min(55, t)); };
+
+$('views').innerHTML = sides.map(s => `<button type="button">${s[0]}</button>`).join('');
 [...$('views').children].forEach((b, k) => b.onclick = () => {
   touched = true;
-  // go the short way round
-  let d = wrap(k * FRAMES / 4 - at);
-  if (d > FRAMES / 2) d -= FRAMES;
-  turnTo(at + d, 300 + Math.abs(d) * 18);
+  const d = gap(sides[k][1], yaw);
+  turnTo(yaw + d, TILT, 350 + Math.abs(d) * 5);
 });
 
 stage.onpointerdown = e => {
   touched = true;
   cancelAnimationFrame(moving);
-  drag = {x: e.clientX, at, px: e.clientX, pt: e.timeStamp, v: 0};
+  drag = {x: e.clientX, y: e.clientY, yaw, tilt, px: e.clientX, pt: e.timeStamp, v: 0};
   stage.setPointerCapture(e.pointerId);
 };
 stage.onpointermove = e => {
   if (!drag) return;
-  const k = FRAMES / (stage.clientWidth * 1.3), dt = e.timeStamp - drag.pt;
-  at = drag.at + (e.clientX - drag.x) * k;
+  const k = 230 / stage.clientWidth, dt = e.timeStamp - drag.pt;
+  yaw = drag.yaw + (e.clientX - drag.x) * k;
+  setTilt(drag.tilt + (e.clientY - drag.y) * k * .6);
   if (dt > 0) { drag.v = drag.v * .6 + (e.clientX - drag.px) * k / dt * .4; drag.px = e.clientX; drag.pt = e.timeStamp; }
-  draw360();
+  show();
 };
 stage.onpointerup = e => { if (drag) { const v = e.timeStamp - drag.pt < 80 ? drag.v : 0; drag = null; coast(v); } };
 stage.onpointercancel = () => { drag = null; };
 stage.onkeydown = e => {
-  const d = {ArrowRight: 4, ArrowUp: 4, ArrowLeft: -4, ArrowDown: -4}[e.key];
-  if (d) { e.preventDefault(); touched = true; cancelAnimationFrame(moving); at = wrap(Math.round(at) + d); draw360(); }
+  const y = {ArrowRight: 15, ArrowLeft: -15}[e.key] || 0, t = {ArrowUp: -8, ArrowDown: 8}[e.key] || 0;
+  if (!y && !t) return;
+  e.preventDefault();
+  touched = true;
+  cancelAnimationFrame(moving);
+  yaw = wrap(yaw + y); setTilt(tilt + t);
+  show();
 };
 
-// front first, then every 8th picture, then the ones between
-(async () => {
-  draw360();
-  await load(0);
-  for (const gap of [8, 4, 2, 1]) {
-    const group = [];
-    for (let i = 0; i < FRAMES; i += gap) group.push(load(i));
-    await Promise.all(group);
-  }
+show();
+loadBag3D(canvas).then(draw => {
+  paint = draw;
+  new ResizeObserver(() => {
+    const k = Math.min(2, Math.max(1.5, devicePixelRatio || 1));
+    canvas.width = Math.round(stage.clientWidth * k);
+    canvas.height = Math.round(stage.clientHeight * k);
+    show();
+    stage.classList.add('ready');
+  }).observe(stage);
   // one slow turn to show that it moves
-  if (!touched && !calm && scrollY < 300) turnTo(FRAMES, 5000);
-})();
+  if (!touched && !calm && scrollY < 300) turnTo(360, TILT, 6000);
+}).catch(() => {
+  // old browser: keep the still picture
+  $('views').hidden = true;
+  $('hint').hidden = true;
+});
 
 // ---- warning demo, same rules as the real device ----
 const ranges = [100, 130, 150, 200];
